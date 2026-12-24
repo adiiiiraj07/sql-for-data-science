@@ -1,24 +1,26 @@
--- SQL for Data Science - Database Basics
+-- SQL for Data Science
+-- Database Basics
 
--- 1. Creating a database
-CREATE DATABASE company_db;
+-- 1. Create the database if it does not exist
+CREATE DATABASE IF NOT EXISTS company_db;
 
--- 2. Selecting the database
+-- 2. Select the database
 USE company_db;
 
--- 3. Displaying available databases
+-- 3. Display all available databases
 SHOW DATABASES;
 
--- 4. Creating a table
-CREATE TABLE employees (
-    employee_id INT PRIMARY KEY,
-    employee_name VARCHAR(50),
-    department VARCHAR(50),
-    salary DECIMAL(10, 2)
-);
+-- 4. Display the selected database
+SELECT DATABASE();
 
--- 5. Displaying table structure
+-- 5. Display all tables
+SHOW TABLES;
+
+-- 6. Display the structure of the employees table
 DESCRIBE employees;
 
--- 6. Displaying available tables
-SHOW TABLES;
+-- 7. Display the structure of the departments table
+DESCRIBE departments;
+
+-- 8. Delete the database only if intentionally required
+-- DROP DATABASE company_db;
