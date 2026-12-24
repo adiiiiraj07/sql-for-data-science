@@ -90,3 +90,17 @@ This repository represents my ongoing journey of learning SQL for Data Science a
 - Practise SQL interview questions.
 - Build more business-oriented SQL projects.
 - Connect SQL databases with Python for data analysis.
+
+## SQL Interview Preparation
+
+A dedicated collection of SQL interview questions and solutions organised by difficulty.
+
+Topics covered:
+- Basic SQL queries and filtering
+- Aggregate functions and grouping
+- Joins and subqueries
+- Common Table Expressions (CTEs)
+- Window functions and ranking
+- Salary analysis and business calculations
+
+Purpose: Strengthen SQL problem-solving skills and prepare for Data Analyst and Data Science interviews.
