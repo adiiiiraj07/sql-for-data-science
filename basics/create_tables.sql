@@ -1,8 +1,9 @@
--- SQL for Data Science - Creating Tables
+-- SQL for Data Science
+-- Creating Database Tables
 
 USE company_db;
 
--- Creating employees table
+-- 1. Create the employees table
 CREATE TABLE IF NOT EXISTS employees (
     employee_id INT PRIMARY KEY,
     employee_name VARCHAR(50) NOT NULL,
@@ -12,15 +13,17 @@ CREATE TABLE IF NOT EXISTS employees (
     city VARCHAR(50)
 );
 
--- Creating departments table
+-- 2. Create the departments table
 CREATE TABLE IF NOT EXISTS departments (
     department_id INT PRIMARY KEY,
     department_name VARCHAR(50) UNIQUE NOT NULL
 );
 
--- Displaying table structures
+-- 3. Check the employees table structure
 DESCRIBE employees;
+
+-- 4. Check the departments table structure
 DESCRIBE departments;
 
--- Displaying all tables
+-- 5. Display all tables
 SHOW TABLES;
