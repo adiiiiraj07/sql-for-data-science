@@ -71,3 +71,22 @@ Key Analysis:
 SQL Concepts Used:SELECT, WHERE, GROUP BY, HAVING, JOIN, Subqueries, CTEs, Window Functions, Aggregate Functions, and CASE Statements.
 
 Learning Outcome:Developed practical SQL skills by analysing structured employee data and extracting meaningful business insights.
+
+## Repository Highlights
+
+- Organised SQL practice scripts from beginner to advanced level.
+- Practical examples using MySQL syntax.
+- Employee database designed for hands-on query practice.
+- Business-oriented analysis using aggregate functions, joins, subqueries, CTEs, and window functions.
+- A dedicated employee data analysis project.
+
+## Learning Progress
+
+This repository represents my ongoing journey of learning SQL for Data Science and Data Analytics. I regularly update it with new concepts, practice exercises, and practical projects.
+
+## Future Improvements
+
+- Work with larger real-world datasets.
+- Practise SQL interview questions.
+- Build more business-oriented SQL projects.
+- Connect SQL databases with Python for data analysis.
