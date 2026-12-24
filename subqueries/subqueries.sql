@@ -1,10 +1,17 @@
 -- SQL for Data Science
--- Understanding SQL Subqueries
+-- Practical Subqueries
 
 USE company_db;
 
--- 1. Find employees earning more than the average salary
-SELECT employee_name, salary
+
+-- ==========================================
+-- 1. EMPLOYEES EARNING ABOVE AVERAGE SALARY
+-- ==========================================
+
+SELECT
+    employee_name,
+    department,
+    salary
 FROM employees
 WHERE salary > (
     SELECT AVG(salary)
@@ -12,8 +19,14 @@ WHERE salary > (
 );
 
 
--- 2. Find the employee receiving the highest salary
-SELECT employee_name, salary
+-- ==========================================
+-- 2. FIND THE HIGHEST-PAID EMPLOYEE
+-- ==========================================
+
+SELECT
+    employee_name,
+    department,
+    salary
 FROM employees
 WHERE salary = (
     SELECT MAX(salary)
@@ -21,37 +34,38 @@ WHERE salary = (
 );
 
 
--- 3. Find employees working in departments that exist
--- in the departments table.
-SELECT employee_name, department
+-- ==========================================
+-- 3. FIND THE SECOND-HIGHEST DISTINCT SALARY
+-- ==========================================
+
+SELECT MAX(salary) AS second_highest_salary
 FROM employees
-WHERE department IN (
-    SELECT department_name
-    FROM departments
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM employees
 );
 
 
--- 4. Find employees who are not working in the IT department
-SELECT employee_name, department
+-- ==========================================
+-- 4. EMPLOYEES WORKING IN THE IT DEPARTMENT
+-- ==========================================
+
+SELECT
+    employee_name,
+    department,
+    salary
 FROM employees
-WHERE department NOT IN (
+WHERE department IN (
     SELECT department_name
     FROM departments
     WHERE department_name = 'IT'
 );
 
 
--- 5. Find employees earning more than the average IT salary
-SELECT employee_name, department, salary
-FROM employees
-WHERE salary > (
-    SELECT AVG(salary)
-    FROM employees
-    WHERE department = 'IT'
-);
+-- ==========================================
+-- 5. FIND DEPARTMENTS HAVING EMPLOYEES
+-- ==========================================
 
-
--- 6. Find departments that have at least one employee
 SELECT department_name
 FROM departments AS d
 WHERE EXISTS (
@@ -61,7 +75,10 @@ WHERE EXISTS (
 );
 
 
--- 7. Find departments that have no employees
+-- ==========================================
+-- 6. FIND DEPARTMENTS WITHOUT EMPLOYEES
+-- ==========================================
+
 SELECT department_name
 FROM departments AS d
 WHERE NOT EXISTS (
@@ -71,9 +88,15 @@ WHERE NOT EXISTS (
 );
 
 
--- 8. Find employees earning more than the
--- average salary of their own department.
-SELECT employee_name, department, salary
+-- ==========================================
+-- 7. EMPLOYEES EARNING ABOVE THEIR
+-- OWN DEPARTMENT'S AVERAGE SALARY
+-- ==========================================
+
+SELECT
+    employee_name,
+    department,
+    salary
 FROM employees AS e
 WHERE salary > (
     SELECT AVG(salary)
@@ -82,21 +105,45 @@ WHERE salary > (
 );
 
 
--- 9. Find the second-highest distinct salary
-SELECT MAX(salary) AS second_highest_salary
+-- ==========================================
+-- 8. DEPARTMENTS WITH AVERAGE SALARY ABOVE 35000
+-- ==========================================
+
+SELECT department
 FROM employees
-WHERE salary < (
-    SELECT MAX(salary)
-    FROM employees
-);
+GROUP BY department
+HAVING AVG(salary) > 35000;
 
 
--- 10. Display employees whose salary is above
--- the average salary of all employees.
-SELECT employee_name, salary
+-- ==========================================
+-- 9. EMPLOYEES EARNING MORE THAN THE
+-- AVERAGE FINANCE DEPARTMENT SALARY
+-- ==========================================
+
+SELECT
+    employee_name,
+    department,
+    salary
 FROM employees
 WHERE salary > (
     SELECT AVG(salary)
     FROM employees
-)
-ORDER BY salary DESC;
+    WHERE department = 'Finance'
+);
+
+
+-- ==========================================
+-- 10. FIND EMPLOYEES WHOSE SALARY
+-- IS ABOVE THE HIGHEST HR SALARY
+-- ==========================================
+
+SELECT
+    employee_name,
+    department,
+    salary
+FROM employees
+WHERE salary > (
+    SELECT MAX(salary)
+    FROM employees
+    WHERE department = 'HR'
+);
