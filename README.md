@@ -53,37 +53,21 @@ sql-for-data-science/
 
 ### Employee Data Analysis Using SQL
 
-A mini-project focused on analyzing employee information using SQL queries.
+Objective: Analyse employee information to identify salary patterns, department-wise performance, and workforce distribution.
 
-Analysis includes:
-- Employee distribution across departments.
-- Salary analysis and comparisons.
-- Department-wise salary statistics.
-- City-wise employee distribution.
-- Employee salary rankings.
-- Business insights through SQL queries.
-
-## Technologies Used
-
-- SQL
+Tools Used:
 - MySQL
 - MySQL Workbench
-- Git and GitHub
+- SQL
 
-## Learning Approach
+Key Analysis:
+- Employee and department statistics
+- Average, maximum, and minimum salary analysis
+- Salary rankings using window functions
+- Department-wise and city-wise analysis
+- Employee classification using CASE statements
+- Advanced analysis using CTEs and subqueries
 
-This repository is developed through practical examples and topic-wise exercises. Each section contains SQL scripts designed to improve my understanding of database operations and data analysis.
+SQL Concepts Used:SELECT, WHERE, GROUP BY, HAVING, JOIN, Subqueries, CTEs, Window Functions, Aggregate Functions, and CASE Statements.
 
-## About Me
-
-I am a B.Sc. Data Science and Analytics student interested in Data Science, Data Analytics, Machine Learning, and Artificial Intelligence.
-
-I am continuously developing my technical skills through practical learning and projects.
-
-## Disclaimer
-
-This repository is created for educational and practice purposes. The datasets and examples are illustrative.
-
----
-
-Learning SQL, one query at a time.
+Learning Outcome:Developed practical SQL skills by analysing structured employee data and extracting meaningful business insights.
